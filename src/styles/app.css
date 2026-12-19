@@ -454,7 +454,15 @@ body { background: var(--color-bg); }
   animation: none;
 }
 .wordmark svg { display: block; width: 100%; fill: currentColor; }
-.wordmark svg:first-child { width: 94%; }
+.wordmark svg:last-child { width: 68%; }
+@media (max-width: 520px) {
+  .brand { font-size: clamp(14px, 4vw, 19px); }
+  .brand-bow { display: none; }
+  .header-in { gap: 4px; }
+  .nav a { padding-inline: 6px; }
+  .footer-brand { font-size: 1.25rem; }
+}
+@media (max-width: 440px) { .brand { white-space: normal; overflow-wrap: anywhere; max-width: 9em; } }
 @media (max-width: 699px) {
   .hero h1.wordmark { width: min(76vw, 300px); }
 }
@@ -465,7 +473,7 @@ body { background: var(--color-bg); }
     stroke-linejoin: round;
     stroke-linecap: round;
     stroke-dasharray: 1;
-    animation: write-letter 680ms ease-out calc(100ms + var(--letter) * 108ms) both;
+    animation: write-letter 680ms ease-out calc(100ms + var(--letter) * 78ms) both;
   }
   @keyframes write-letter {
     from { stroke-dashoffset: 1; fill-opacity: 0; }

@@ -19,7 +19,8 @@ export function initPage() {
   }
   const title = $('[data-hero-title]');
   title.textContent = brand.name;
-  if (brand.name === 'Forever Flowers') {
+  if (brand.name === 'foreverflowersOakville') {
+    $('.brand [data-brand]').innerHTML = 'foreverflowers<wbr>Oakville';
     title.setAttribute('aria-label', brand.name);
     title.classList.add('wordmark');
     title.innerHTML = wordmark;

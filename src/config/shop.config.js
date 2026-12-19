@@ -21,7 +21,7 @@
 export default {
   // Store identity, pickup area, and currency formatting.
   brand: {
-    name: 'Forever Flowers',
+    name: 'foreverflowersOakville',
     tagline: 'Handmade fuzzy bouquets that stay bright all year.',
     instagramHandle: '', // Do not include @
     city: 'Oakville',
