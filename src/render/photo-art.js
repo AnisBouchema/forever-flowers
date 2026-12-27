@@ -1,11 +1,14 @@
-// Photo art: the real handmade flower photos (cut out by tools/make_flower_assets.py) behind the same
+// Photo art: the AI flower pictures (cut out by tools/make_ai_flower_assets.py) behind the same
 // ART interface the stage and renderBouquetSVG already use. DOM-free so Node tests can import it.
 import manifest from '../../assets/flowers/manifest.js';
 
 const ROOT = new URL('../../', import.meta.url);
 
 // Displayed head width in bouquet units (viewBox 520 x 620). Tune here to rebalance the bouquet.
-const HEAD_WIDTH = { rose: 78, tulip: 68, lily: 103, daisy: 78, blossom: 84 };
+const HEAD_WIDTH = {
+  rose: 82, tulip: 58, lily: 103, daisy: 84, gerbera: 82, sunflower: 92,
+  hibiscus: 96, peony: 92, carnation: 68, lisianthus: 68, lavender: 30, magnolia: 98,
+};
 
 /** Manifest entry for a flower + colour, or null when there is no photo. */
 export function photo(flowerId, colorId) {
@@ -58,7 +61,7 @@ function entry(flowerId) {
   };
 }
 
-export const ART = Object.fromEntries(['rose', 'tulip', 'lily', 'daisy', 'blossom'].map(id => [id, entry(id)]));
+export const ART = Object.fromEntries(Object.keys(HEAD_WIDTH).map(id => [id, entry(id)]));
 
 // Kept for the ART interface; photos need no shared SVG defs or drawn leaves.
 export function chenilleDefs() { return ''; }

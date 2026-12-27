@@ -1,6 +1,6 @@
 // The Bouquet Bar: live stage plus five steps. Static controls are built once and synced from the design store.
-// Step 1 builds with the flowers listed in config.bar.flowers (flower.customizable), today roses only.
-import { $, $$, announce, art, chip, config, designStore, esc, headPhoto, html, icons, money, nameOf, onMotionChange, photoDot, reducedMotion, scrollToEl } from './ctx.js';
+// Step 1 picks a flower from config.bar.flowers (flower.customizable), then its colours.
+import { $, $$, announce, art, chip, config, designStore, esc, fullPhoto, html, icons, money, nameOf, onMotionChange, photoDot, reducedMotion, ribbonThumb, scrollToEl, wrapThumb } from './ctx.js';
 import { addStem, encodeDesign, fillMix, groupStems, recolorStem, removeGroup, removeStem, setName, setRibbon, setWrap, toggleAddOn } from '../engine/recipe.js';
 import { nextBundleHint, priceCustom } from '../engine/pricing.js';
 import { createStage } from '../render/stage.js';
@@ -39,35 +39,32 @@ function markup() {
     face: `<span>${esc(s.name)}</span><span class="seg-sub num">${s.count} ${esc(lower(s.count === 1 ? flower().name : flower().plural))}</span>`,
   })).join('');
   const flowerPills = barFlowers.length > 1
-    ? `<fieldset class="group"><legend>Flower</legend><div class="chip-row">${barFlowers.map(f => chip({
-        name: 'flower', value: f.id, checked: f.id === sel.flower, cls: 'pill',
-        face: `${esc(f.name)} <small class="num">${money(f.price)}</small>`,
+    ? `<fieldset class="group"><legend>Flower</legend><div class="flower-grid">${barFlowers.map(f => chip({
+        name: 'flower', value: f.id, checked: f.id === sel.flower, cls: 'flower-opt',
+        face: `<span class="rc-photo">${fullPhoto(f.id, f.defaultColor)}</span><span>${esc(f.name)}</span>`,
       })).join('')}</div></fieldset>`
     : '';
   const wraps = config.wraps.map(w => chip({
-    name: 'wrap', value: w.id, disabled: w.inStock === false, cls: 'card-opt',
-    face: `<span class="dot" style="--c:${esc(w.hex)};--edge:${esc(w.edge ?? 'transparent')}"></span>
-      <span class="opt-text"><span class="opt-name">${esc(w.name)}</span><span class="opt-sub num">${w.inStock === false ? 'Sold out' : w.price ? '+' + money(w.price) : ''}</span></span>`,
+    name: 'wrap', value: w.id, disabled: w.inStock === false, cls: 'wrap-opt',
+    sr: w.name + (w.price ? `, plus ${money(w.price)}` : '') + (w.inStock === false ? ', sold out' : ''),
+    face: wrapThumb(w),
   })).join('');
   const styles = config.ribbons.styles.map(r => chip({
     name: 'ribbon-style', value: r.id, cls: 'pill',
     face: `${esc(r.name)}${r.price ? ` <small class="num">+${money(r.price)}</small>` : ''}`,
   })).join('');
   const ribbonColors = config.ribbons.colors.map(r => chip({
-    name: 'ribbon-color', value: r.id, cls: 'swatch', sr: r.name,
-    face: `<span class="dot" style="--c:${esc(r.hex)}"></span>`,
+    name: 'ribbon-color', value: r.id, cls: 'wrap-opt', sr: r.name, face: ribbonThumb(r),
   })).join('');
   const addOns = config.addOns.map(a => chip({
     type: 'checkbox', name: 'addon', value: a.id, cls: 'card-opt',
-    face: `<span class="opt-text"><span class="opt-name">${esc(a.name)} <small class="num">+${money(a.price)}</small></span><span class="opt-sub">${esc(a.blurb)}</span></span>`,
+    face: `<span class="opt-text"><span class="opt-name">${esc(a.name)} <small class="num">+${money(a.price)}</small></span></span>`,
   })).join('');
 
   return `
   <div class="container">
-    <header class="section-head center-head">
-      <p class="eyebrow">${icons.bow}<span>Bouquet Bar</span></p>
-      <h2 id="bar-title">Build your own bouquet</h2>
-      <p class="lede">Pick ${esc(barNames)} one at a time, or let us mix a few colors for you. Then choose a wrap and watch it come together.</p>
+    <header class="section-head">
+      <h2 id="bar-title">Build your own</h2>
     </header>
     <div class="bar-grid">
       <div class="stage-wrap" data-stage-wrap>
@@ -80,11 +77,12 @@ function markup() {
 
       <ol class="steps">
         <li class="step">
-          <h3 class="step-title"><span class="step-num" aria-hidden="true">1</span>${barFlowers.length > 1 ? 'Pick your flowers' : `Pick your ${esc(lower(flower().plural))}`}</h3>
+          <h3 class="step-title">${barFlowers.length > 1 ? 'Pick your flowers' : `Pick your ${esc(lower(flower().plural))}`}</h3>
           ${flowerPills}
+          <p class="color-title" data-color-title></p>
           <fieldset class="seg seg-2"><legend class="sr-only">How to pick</legend>${modes}</fieldset>
           <div class="mode-panel" data-panel="one">
-            <p class="fine mode-help">Tap a color to add one. Use the minus under it to take one away.</p>
+            <p class="fine mode-help">Tap a color to add one.</p>
             <div class="rose-grid" data-cards="one"></div>
           </div>
           <div class="mode-panel" data-panel="mix" hidden>
@@ -97,25 +95,25 @@ function markup() {
         </li>
 
         <li class="step">
-          <h3 class="step-title"><span class="step-num" aria-hidden="true">2</span>Your flowers</h3>
+          <h3 class="step-title">Your flowers</h3>
           <div class="chips-wrap" data-chips-wrap><div class="chips" data-chips></div></div>
           <dl class="price" data-price></dl>
         </li>
 
         <li class="step">
-          <h3 class="step-title"><span class="step-num" aria-hidden="true">3</span>Wrap</h3>
-          <fieldset class="group"><legend class="sr-only">Wrap paper</legend><div class="card-grid">${wraps}</div></fieldset>
+          <h3 class="step-title">Wrap</h3>
+          <fieldset class="group"><legend>Paper <span class="muted" data-paper-name></span></legend><div class="wrap-grid">${wraps}</div></fieldset>
         </li>
 
         <li class="step">
-          <h3 class="step-title"><span class="step-num" aria-hidden="true">4</span>Ribbon and extras</h3>
-          <fieldset class="group"><legend>Ribbon style</legend><div class="chip-row">${styles}</div></fieldset>
-          <fieldset class="group"><legend>Ribbon color <span class="muted" data-ribbon-name></span></legend><div class="swatch-row">${ribbonColors}</div></fieldset>
-          <fieldset class="group"><legend>Extras</legend><div class="card-grid">${addOns}</div></fieldset>
+          <h3 class="step-title">${addOns ? 'Ribbon and extras' : 'Ribbon'}</h3>
+          ${config.ribbons.styles.length > 1 ? `<fieldset class="group"><legend>Ribbon style</legend><div class="chip-row">${styles}</div></fieldset>` : ''}
+          <fieldset class="group"><legend>Ribbon color <span class="muted" data-ribbon-name></span></legend><div class="wrap-grid">${ribbonColors}</div></fieldset>
+          ${addOns ? `<fieldset class="group"><legend>Extras</legend><div class="card-grid">${addOns}</div></fieldset>` : ''}
         </li>
 
         <li class="step">
-          <h3 class="step-title"><span class="step-num" aria-hidden="true">5</span>Name it and add</h3>
+          <h3 class="step-title">Name it and add</h3>
           <div class="field"><label for="bar-name">Bouquet name (optional)</label>
             <input id="bar-name" type="text" maxlength="40" autocomplete="off" placeholder="Maya's Birthday Bouquet"></div>
           <div class="finish">
@@ -123,7 +121,7 @@ function markup() {
             <button type="button" class="btn btn-primary btn-block" data-add-bag>Add to Bag</button>
             <button type="button" class="btn btn-soft btn-block" data-share>${icons.link}<span>Copy share link</span></button>
             <input class="share-url" data-share-url readonly hidden aria-label="Share link">
-            <p class="fine" data-finish-note>Add at least one flower to continue.</p>
+            <p class="fine" data-finish-note>Add a flower first.</p>
           </div>
         </li>
       </ol>
@@ -139,15 +137,15 @@ const say = text => { $('[data-msg]').textContent = text ?? ''; };
 function cardMarkup(c, mode) {
   const f = flower();
   const out = c.inStock === false;
-  const photo = `<span class="rc-photo">${headPhoto(f.id, c.id, '')}</span>`;
+  const photo = `<span class="rc-photo">${fullPhoto(f.id, c.id)}</span>`;
   const text = `<span class="rc-name">${esc(c.name)}</span><span class="rc-price num">${out ? 'Sold out' : money(f.price)}</span>`;
   const main = mode === 'one'
-    ? `<button type="button" class="rc-main" data-add-color="${esc(c.id)}" ${out ? 'disabled' : ''}>${photo}${text}</button>
+    ? `<button type="button" class="rc-main" data-add-color="${esc(c.id)}" ${out ? 'disabled' : ''}>${photo}${text}<span class="rc-plus">${icons.plus}</span></button>
        <span class="rc-badge num" data-badge aria-hidden="true" hidden></span>
        <button type="button" class="rc-minus" data-minus-color="${esc(c.id)}" disabled>${icons.minus}</button>`
     : `<button type="button" class="rc-main" data-mix-color="${esc(c.id)}" aria-pressed="false" ${out ? 'disabled' : ''}>${photo}${text}</button>
        <span class="rc-badge" data-badge aria-hidden="true" hidden>${icons.check}</span>`;
-  return `<div class="rc${out ? ' is-out' : ''}" data-color="${esc(c.id)}">${main}</div>`;
+  return `<div class="rc${out ? ' is-out' : ''}" data-color="${esc(c.id)}" style="--tint:${esc(c.hex)}">${main}</div>`;
 }
 
 function buildCards() {
@@ -155,6 +153,7 @@ function buildCards() {
   $('[data-cards="one"]').innerHTML = colors.map(c => cardMarkup(c, 'one')).join('');
   $('[data-cards="mix"]').innerHTML = colors.map(c => cardMarkup(c, 'mix')).join('');
   const f = flower();
+  $('[data-color-title]').textContent = `${f.name} colors`;
   $$('[data-sizes] .seg-sub').forEach((el, i) => {
     el.textContent = `${mixSizes[i].count} ${lower(mixSizes[i].count === 1 ? f.name : f.plural)}`;
   });
@@ -189,8 +188,8 @@ function updateCards() {
   }
   $$('input[name="mix-size"]').forEach(i => { i.checked = i.value === sel.size; });
   $('[data-mix-help]').textContent = sel.mix.length
-    ? `${sel.mix.length} of ${maxMix} colors picked. We mix them evenly.`
-    : `Pick 1 to ${maxMix} colors. We mix them evenly.`;
+    ? `${sel.mix.length} of ${maxMix} colors picked.`
+    : `Pick 1 to ${maxMix} colors.`;
 }
 
 function showMode() {
@@ -227,8 +226,8 @@ function renderChips() {
   box.innerHTML = groups.length
     ? groups.map(g => `<button type="button" class="recipe-chip" data-key="${esc(g.flower + '|' + g.color)}" aria-haspopup="dialog" aria-expanded="false">
         <span class="pdot">${photoDot(g.flower, g.color, hexOf(g.color))}</span><span>${esc(g.label)}</span></button>`).join('')
-    : '<p class="muted">No flowers yet. Pick a color above to add your first one.</p>';
-  if (groups.length) box.insertAdjacentHTML('beforeend', '<p class="fine chips-hint">Tap a group to recolor or remove flowers.</p>');
+    : '<p class="muted">No flowers yet.</p>';
+  if (groups.length) box.insertAdjacentHTML('beforeend', '<p class="fine chips-hint">Tap to recolor or remove.</p>');
   if (popKey) {
     if (groupFor(popKey)) openPop(popKey, { animate: false });
     else closePop(false);
@@ -253,6 +252,7 @@ function syncChoices() {
   $$('input[name="ribbon-style"]').forEach(i => { i.checked = i.value === d.ribbon.style; });
   $$('input[name="ribbon-color"]').forEach(i => { i.checked = i.value === d.ribbon.color; });
   $$('input[name="addon"]').forEach(i => { i.checked = d.addOns.includes(i.value); });
+  $('[data-paper-name]').textContent = '· ' + nameOf(config.wraps, d.wrap);
   $('[data-ribbon-name]').textContent = '· ' + nameOf(config.ribbons.colors, d.ribbon.color);
   const input = $('#bar-name');
   if (document.activeElement !== input) input.value = d.name;
@@ -387,9 +387,9 @@ export function loadSignature(full, name) {
   let message = `${name} is loaded. Change anything you like.`;
   if (!kept.length) {
     stems = full.stems.map(s => ({ ...s, flower: barFlowers[0].id, color: nearestColor(barFlowers[0], s.color) }));
-    message = `${name} has no ${barNames}, so we started with ${barNames} in its colors. For now the Bouquet Bar builds with ${barNames} only.`;
+    message = `${name} has no ${barNames}, so we started with ${barNames} in its colors. You can only build with ${barNames} for now.`;
   } else if (kept.length < full.stems.length) {
-    message = `${name} is loaded with its ${barNames}. For now the Bouquet Bar builds with ${barNames} only.`;
+    message = `${name} is loaded with its ${barNames}. You can only build with ${barNames} for now.`;
   }
   loadIntoBar({ ...full, stems }, message);
 }

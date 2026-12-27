@@ -200,16 +200,16 @@ export function mountDone(body, foot, order, { onNew }) {
   const channel = config.channels.find(c => c.id === order.form.channel)?.label ?? '';
   body.innerHTML = `
     <div class="done">
-      <p class="eyebrow">${icons.bow}<span>Order ${esc(order.id)}</span></p>
       <h3 class="done-title">Your order message is ready</h3>
-      <p class="muted">Copy it, then paste it into a DM. We will reply on ${esc(channel)}.</p>
+      <p class="muted">Order ${esc(order.id)}. We will reply on ${esc(channel)}.</p>
       <pre class="message" id="order-message" tabindex="0" aria-label="Order message">${esc(order.message)}</pre>
       <div class="done-actions">
         <button type="button" class="btn btn-primary" data-copy>${icons.copy}<span>Copy order message</span></button>
+        <a class="btn btn-soft" href="${esc(`mailto:${brand.email}?subject=${encodeURIComponent('Bouquet order')}&body=${encodeURIComponent(order.message)}`)}">${icons.send}<span>Email this order</span></a>
         ${brand.instagramHandle ? `<a class="btn btn-soft" href="${esc(instagramDmUrl(config))}" target="_blank" rel="noopener">${icons.send}<span>Open Instagram DM</span></a>` : ''}
         <button type="button" class="btn btn-soft" data-save>${icons.download}<span>Save bouquet card</span></button>
       </div>
-      <p class="fine">Paste the message in your DM to ${esc(brand.name)} on Instagram, Facebook Marketplace or Kijiji. We confirm within a day.</p>
+      <p class="fine">Paste it in a message to ${esc(brand.name)} on Instagram, Facebook Marketplace or Kijiji, or email it to ${esc(brand.email)}. We confirm within a day.</p>
     </div>`;
   foot.innerHTML = `<button type="button" class="btn btn-ghost btn-block" data-new>Start a new order</button>
     <p class="fine">Your bag stays here until you start a new order.</p>`;

@@ -2,6 +2,7 @@
 import config from '../config/shop.config.js';
 import * as art from '../render/photo-art.js';
 import { renderBouquetSVG } from '../render/stage.js';
+import { ribbonUrl, wrapUrl } from '../render/wrap.js';
 import { createStore } from '../engine/store.js';
 import { createDesign } from '../engine/recipe.js';
 import { loadCart, saveCart } from '../engine/cart.js';
@@ -14,6 +15,8 @@ export const cartStore = createStore(loadCart(undefined, config));
 cartStore.subscribe(cart => saveCart(cart));
 
 export const money = amount => formatMoney(amount, config);
+/** Whole-dollar prices without the cents, for headline prices. */
+export const shortMoney = amount => money(amount).replace(/\.00$/, '');
 
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 export const reducedMotion = () => motionQuery.matches;
@@ -75,9 +78,29 @@ export function headPhoto(flowerId, colorId, alt = '') {
   return `<span class="ph ${w >= h ? 'ph-w' : 'ph-h'}" style="aspect-ratio:${w} / ${h}"><img src="${esc(art.photoUrl(flowerId, colorId))}" alt="${esc(alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" style="width:${pct(p.width / w * 100)}%;left:${pct(-x / w * 100)}%;top:${pct(-y / h * 100)}%"></span>`;
 }
 
+/** The flower with all its leaves, cropped just below them. The inner svg does the cropping. */
+export function fullPhoto(flowerId, colorId) {
+  const p = art.photo(flowerId, colorId);
+  return p ? `<svg class="ph ph-full" viewBox="0 0 ${p.width} ${p.cut}" aria-hidden="true"><svg width="${p.width}" height="${p.cut}" viewBox="0 0 ${p.width} ${p.cut}"><image href="${esc(art.photoUrl(flowerId, colorId))}" width="${p.width}" height="${p.height}"/></svg></svg>` : '';
+}
+
 /** Small photo for chips and swatches. Falls back to a colour dot when a pair has no photo. */
 export function photoDot(flowerId, colorId, hex) {
   return headPhoto(flowerId, colorId) || `<span class="dot" style="--c:${esc(hex)}"></span>`;
+}
+
+/** Small picture of a folded wrap. Falls back to a colour dot when a paper has no picture. */
+export function wrapThumb(wrap) {
+  const src = wrapUrl(wrap.id, true);
+  return src ? `<img src="${esc(src)}" alt="" width="144" height="167" loading="lazy" decoding="async">`
+    : `<span class="dot" style="--c:${esc(wrap.hex)};--edge:${esc(wrap.edge ?? 'transparent')}"></span>`;
+}
+
+/** Small picture of a tied bow. Falls back to a colour dot when a colour has no picture. */
+export function ribbonThumb(ribbon) {
+  const src = ribbonUrl(ribbon.id, true);
+  return src ? `<img src="${esc(src)}" alt="" width="120" height="123" loading="lazy" decoding="async">`
+    : `<span class="dot" style="--c:${esc(ribbon.hex)}"></span>`;
 }
 
 /** Radio or checkbox chip. The native input fills the label so it is keyboard and touch friendly. */

@@ -1,5 +1,5 @@
 /*
- * Petal & Twist - Shop Configuration (Owner-Editable File)
+ * Forever Flowers - Shop Configuration (Owner-Editable File)
  * ========================================================
  * This is the only file you need to edit for day-to-day shop updates.
  *
@@ -21,7 +21,7 @@
 export default {
   // Store identity, pickup area, and currency formatting.
   brand: {
-    name: 'foreverflowersOakville',
+    name: 'Forever Flowers',
     tagline: 'Handmade fuzzy bouquets that stay bright all year.',
     instagramHandle: '', // Do not include @
     city: 'Oakville',
@@ -29,7 +29,7 @@ export default {
     region: 'GTA',
     currency: 'CAD',
     locale: 'en-CA',
-    email: 'hello@example.com',
+    email: 'ForeverFlowersOakville@gmail.com',
     facebookUrl: '',
     kijijiUrl: ''
   },
@@ -58,78 +58,136 @@ export default {
     { minStems: 15, percentOff: 10 }
   ],
 
-  // Flower colors. Each one matches a real photo in assets/flowers/<flower>-<color>.webp.
-  // `hex` is only used for small color dots; the site shows the real photo everywhere else.
+  // Flower colors, matching the pipe cleaner kit. Each flower + color pair is a picture in
+  // assets/flowers/<flower>-<color>.webp. `hex` is only used for small color dots.
   // Change `inStock: true` to `inStock: false` when you run low on a color.
   colors: [
-    { id: 'red', name: 'Red', hex: '#B3141C', shade: '#6E0308', light: '#E0706A', inStock: true },
-    { id: 'pink', name: 'Pink', hex: '#E07A8E', shade: '#A33A4C', light: '#F7C3C8', inStock: true },
-    { id: 'white', name: 'White', hex: '#E6E3DD', shade: '#A89C8E', light: '#F8F6F2', inStock: true },
-    { id: 'purple', name: 'Purple', hex: '#8A3D86', shade: '#3B0C34', light: '#D49ECD', inStock: true },
-    { id: 'navy', name: 'Dark Blue', hex: '#35517E', shade: '#061129', light: '#92ABCE', inStock: true }
+    { id: 'white', name: 'White', hex: '#DACCBF', shade: '#787069', light: '#EBE3DC', inStock: true },
+    { id: 'light-pink', name: 'Light Pink', hex: '#EBB0AE', shade: '#816160', light: '#F4D4D2', inStock: true },
+    { id: 'medium-pink', name: 'Pink', hex: '#E59493', shade: '#7E5151', light: '#F1C4C4', inStock: true },
+    { id: 'red', name: 'Red', hex: '#E51216', shade: '#7E0A0C', light: '#F17D7F', inStock: true },
+    { id: 'crimson', name: 'Crimson', hex: '#921A33', shade: '#500E1C', light: '#C3818F', inStock: true },
+    { id: 'pale-lilac', name: 'Pale Lilac', hex: '#CEA9C5', shade: '#715D6C', light: '#E4D0DF', inStock: true },
+    { id: 'lavender', name: 'Lavender', hex: '#AA8FC6', shade: '#5E4F6D', light: '#D0C1E0', inStock: true },
+    { id: 'deep-purple', name: 'Deep Purple', hex: '#69307F', shade: '#3A1A46', light: '#AC8DB9', inStock: true },
+    { id: 'sky-blue', name: 'Sky Blue', hex: '#A1B0D5', shade: '#596175', light: '#CBD4E8', inStock: true },
+    { id: 'yellow', name: 'Yellow', hex: '#F0B02F', shade: '#84611A', light: '#F7D48D', inStock: true },
+    { id: 'orange', name: 'Orange', hex: '#E4862F', shade: '#7D4A1A', light: '#F0BC8D', inStock: true }
   ],
 
-  // The flowers she makes. Each flower + color pair needs a photo in assets/flowers
-  // (run `python tools/make_flower_assets.py` after adding a new photo to references/photos).
-  // `customizable: true` shows the flower in the Build Your Own bar. For now only roses are.
+  // The flowers she makes. The pictures are AI concepts, cut out by tools/make_ai_flower_assets.py.
+  // `customizable: true` lets the flower be picked in the Build Your Own bar.
+  // PRICE TO CONFIRM: flowers marked below use a placeholder price, and customers now see it.
+  // Set the real prices before publishing.
   flowers: [
     { id: 'rose', name: 'Rose', plural: 'Roses', role: 'focal', price: 6, customizable: true,
-      colors: ['red', 'pink', 'white', 'purple', 'navy'], defaultColor: 'red',
-      blurb: 'Layered fuzzy petals rolled by hand.' },
-    { id: 'tulip', name: 'Tulip', plural: 'Tulips', role: 'focal', price: 5,
-      colors: ['red', 'pink'], defaultColor: 'pink',
-      blurb: 'A soft closed cup with one long leaf.' },
-    { id: 'lily', name: 'Lily', plural: 'Lilies', role: 'focal', price: 7,
-      colors: ['white', 'pink', 'red', 'purple'], defaultColor: 'white',
-      blurb: 'Six long petals and little stamens.' },
-    { id: 'daisy', name: 'Daisy', plural: 'Daisies', role: 'focal', price: 4,
-      colors: ['white'], defaultColor: 'white',
-      blurb: 'Open loop petals around a sunny center.' },
-    { id: 'blossom', name: 'Lace Blossom', plural: 'Lace Blossoms', role: 'focal', price: 5,
-      colors: ['pink'], defaultColor: 'pink',
-      blurb: 'Five pink petals trimmed in white.' }
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'Coiled layered petals.' },
+    { id: 'tulip', name: 'Tulip', plural: 'Tulips', role: 'focal', price: 5, customizable: true,
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'A closed cup with two long leaves.' },
+    { id: 'lily', name: 'Lily', plural: 'Lilies', role: 'focal', price: 7, customizable: true,
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'Six open petals and yellow stamens.' },
+    { id: 'daisy', name: 'Daisy', plural: 'Daisies', role: 'focal', price: 4, customizable: true,
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'Loop petals around a yellow center.' },
+    { id: 'gerbera', name: 'Gerbera', plural: 'Gerberas', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'Loop petals with a ringed center.' },
+    { id: 'sunflower', name: 'Sunflower', plural: 'Sunflowers', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['yellow'], defaultColor: 'yellow',
+      blurb: 'Full petals around a dark center.' },
+    { id: 'hibiscus', name: 'Hibiscus', plural: 'Hibiscus', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'Five wide petals and a long stamen.' },
+    { id: 'peony', name: 'Peony', plural: 'Peonies', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'Deep cupped petals.' },
+    { id: 'carnation', name: 'Carnation', plural: 'Carnations', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'A ruffled top.' },
+    { id: 'lisianthus', name: 'Lisianthus', plural: 'Lisianthus', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'A ruffled cup.' },
+    { id: 'lavender', name: 'Lavender', plural: 'Lavender', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'A slim spike.' },
+    { id: 'magnolia', name: 'Magnolia', plural: 'Magnolias', role: 'focal', price: 6, customizable: true, // placeholder price
+      colors: ['white', 'light-pink', 'medium-pink', 'red', 'crimson', 'pale-lilac', 'lavender', 'deep-purple', 'sky-blue', 'yellow', 'orange'], defaultColor: 'medium-pink',
+      blurb: 'Wide petals around a yellow cone.' }
   ],
 
-  // Build Your Own bar settings. Customers pick roses one at a time, or pick up to
+  // Build Your Own bar settings. Customers pick a flower, then add it one at a time, or pick up to
   // `mixMaxColors` colors and a size, and the bar mixes them evenly.
-  bar: { flowers: ['rose'], mixMaxColors: 3 },
+  bar: { flowers: ['rose', 'tulip', 'lily', 'daisy', 'gerbera', 'sunflower', 'hibiscus', 'peony', 'carnation', 'lisianthus', 'lavender', 'magnolia'], mixMaxColors: 3 },
 
-  // Korean-style matte waterproof wrapping sheets + matching inner tissue.
-  // `edge` is only set for gold-border paper; set `inStock: false` if out of sheets.
+  // Wrapping papers, one per bouquet. Each is a picture in assets/wraps/<id>.webp, made from the
+  // Wrapaholic papers by tools/make_wrap_assets.py. Set `inStock: false` on any paper not on hand.
+  // PRICE TO CONFIRM: every paper is free for now.
   wraps: [
-    { id: 'blush', name: 'Blush Pink', hex: '#F4CFD6', edge: null, tissue: '#FFF4F6', price: 0, inStock: true },
-    { id: 'cream', name: 'Cream Ivory', hex: '#F6EFE2', edge: null, tissue: '#FFFDF9', price: 0, inStock: true },
-    { id: 'frosted', name: 'Frosted Clear', hex: '#F7F5F2', edge: null, tissue: '#FFFFFF', price: 0, inStock: true },
-    { id: 'gold-edge', name: 'Gold-Border White', hex: '#FAF7F2', edge: '#D8B467', tissue: '#FFFBF2', price: 2, inStock: true },
-    { id: 'sage', name: 'Sage Mist', hex: '#C6D4C4', edge: null, tissue: '#F4F7F2', price: 0, inStock: true },
-    { id: 'lavender', name: 'Soft Lavender', hex: '#D8CCE8', edge: null, tissue: '#F7F4FC', price: 0, inStock: true },
-    { id: 'kraft', name: 'Warm Kraft', hex: '#D8BA96', edge: null, tissue: '#F8F1E5', price: 0, inStock: true }
+    { id: 'light-pink', name: 'Light Pink', price: 0, inStock: true },
+    { id: 'pastel-pink', name: 'Pastel Pink', price: 0, inStock: true },
+    { id: 'pink', name: 'Pink', price: 0, inStock: true },
+    { id: 'hot-pink', name: 'Hot Pink', price: 0, inStock: true },
+    { id: 'red', name: 'Red', price: 0, inStock: true },
+    { id: 'cherry-red', name: 'Cherry Red', price: 0, inStock: true },
+    { id: 'wine-red', name: 'Wine Red', price: 0, inStock: true },
+    { id: 'cameo-brown', name: 'Cameo Brown', price: 0, inStock: true },
+    { id: 'orange', name: 'Orange', price: 0, inStock: true },
+    { id: 'champagne', name: 'Champagne', price: 0, inStock: true },
+    { id: 'cream-yellow', name: 'Cream Yellow', price: 0, inStock: true },
+    { id: 'cream-tea', name: 'Cream Tea', price: 0, inStock: true },
+    { id: 'nude', name: 'Nude', price: 0, inStock: true },
+    { id: 'coffee', name: 'Coffee', price: 0, inStock: true },
+    { id: 'brown', name: 'Brown', price: 0, inStock: true },
+    { id: 'green', name: 'Green', price: 0, inStock: true },
+    { id: 'light-green', name: 'Light Green', price: 0, inStock: true },
+    { id: 'mint', name: 'Mint', price: 0, inStock: true },
+    { id: 'sky-blue', name: 'Sky Blue', price: 0, inStock: true },
+    { id: 'light-blue', name: 'Light Blue', price: 0, inStock: true },
+    { id: 'royal-blue', name: 'Royal Blue', price: 0, inStock: true },
+    { id: 'light-purple', name: 'Light Purple', price: 0, inStock: true },
+    { id: 'dark-purple', name: 'Dark Purple', price: 0, inStock: true },
+    { id: 'white', name: 'White', price: 0, inStock: true },
+    { id: 'translucent-white', name: 'Translucent White', price: 0, inStock: true },
+    { id: 'light-grey', name: 'Light Grey', price: 0, inStock: true },
+    { id: 'black', name: 'Black', price: 0, inStock: true },
+    { id: 'lines-white', name: 'White Lines', price: 0, inStock: true },
+    { id: 'dots-pink', name: 'Pink with White Dots', price: 0, inStock: true },
+    { id: 'dots-purple', name: 'Purple with White Dots', price: 0, inStock: true },
+    { id: 'dots-black', name: 'White with Black Dots', price: 0, inStock: true },
+    { id: 'butterfly-pink', name: 'Pink Butterfly', price: 0, inStock: true },
+    { id: 'butterfly-purple', name: 'Purple Butterfly', price: 0, inStock: true },
+    { id: 'floral-red', name: 'Red Floral', price: 0, inStock: true },
+    { id: 'floral-coffee', name: 'Coffee Floral', price: 0, inStock: true },
+    { id: 'floral-light-purple', name: 'Light Purple Floral', price: 0, inStock: true },
+    { id: 'floral-blue', name: 'Blue Floral', price: 0, inStock: true }
   ],
 
-  // Ribbon styles and colors tied around the wrap handle.
+  // Ribbon tied around the wrap. One 1.5 inch satin ribbon (Amazon B0FNWLYYV7) in the nine flower
+  // colors plus black. The comment is the listing's own color name, for reordering. Pictures are in
+  // assets/ribbons/<id>.webp, made by tools/make_ribbon_assets.py.
   ribbons: {
     styles: [
-      { id: 'satin', name: 'Satin Bow', price: 0 },
-      { id: 'organza', name: 'Sheer Organza', price: 0 },
-      { id: 'pearl', name: 'Pearl Trim', price: 3 }
+      { id: 'satin', name: 'Satin Bow', price: 0 }
     ],
     colors: [
-      { id: 'ivory', name: 'Ivory', hex: '#FFF8EC' },
-      { id: 'blush', name: 'Blush Pink', hex: '#F2BAC7' },
-      { id: 'berry', name: 'Berry Rose', hex: '#C95B72' },
-      { id: 'sage', name: 'Sage', hex: '#98B297' },
-      { id: 'lilac', name: 'Lilac', hex: '#C3AFDF' },
-      { id: 'gold', name: 'Champagne Gold', hex: '#DFC17B' }
+      { id: 'white', name: 'White', hex: '#F7F7FD' }, // White
+      { id: 'light-pink', name: 'Light Pink', hex: '#FEC7D3' }, // Pink
+      { id: 'medium-pink', name: 'Pink', hex: '#F98EB4' }, // Dark Pink
+      { id: 'pale-lilac', name: 'Pale Lilac', hex: '#D8A5EE' }, // Lavender
+      { id: 'lavender', name: 'Lavender', hex: '#B990FF' }, // Violet
+      { id: 'deep-purple', name: 'Deep Purple', hex: '#52166B' }, // Dark Purple
+      { id: 'sky-blue', name: 'Sky Blue', hex: '#7FA4CA' }, // Sky Blue
+      { id: 'yellow', name: 'Yellow', hex: '#FFC507' }, // Yellow
+      { id: 'orange', name: 'Orange', hex: '#FF7300' }, // Orange
+      { id: 'black', name: 'Black', hex: '#161616' } // Black
     ]
   },
 
   // Optional finishing touches customers can toggle on any bouquet.
-  addOns: [
-    { id: 'lights', name: 'Warm Fairy Lights', price: 6, blurb: 'Soft golden micro-LED wire tucked through the blooms.' },
-    { id: 'butterfly', name: 'Mini Butterfly', price: 3, blurb: 'Delicate 3D clip-on butterfly perched on a petal.' },
-    { id: 'pearls', name: 'Pearl Pins', price: 2, blurb: 'Tiny faux pearl accents nestled inside the bouquet.' },
-    { id: 'note', name: 'Handwritten Note', price: 2, blurb: 'Small cream card with your personal message.' }
-  ],
+  addOns: [],
 
   // Size multipliers for signature bouquets. Recipes below represent the Classic size.
   sizes: [
@@ -155,70 +213,70 @@ export default {
     {
       id: 'strawberry-milk',
       name: 'Strawberry Milk',
-      vibe: 'Red and pink roses with soft pink tulips.',
+      vibe: 'Pink roses and light pink peonies with white tulips.',
       tags: ['pastel', 'romantic'],
       bestSeller: true,
       prices: { mini: 29, classic: 46, grand: 68 },
       recipe: {
         stems: [
-          { flower: 'rose', color: 'red', qty: 3 },
-          { flower: 'rose', color: 'pink', qty: 3 },
-          { flower: 'tulip', color: 'pink', qty: 3 }
+          { flower: 'rose', color: 'medium-pink', qty: 3 },
+          { flower: 'peony', color: 'light-pink', qty: 3 },
+          { flower: 'tulip', color: 'white', qty: 3 }
         ],
-        wrap: 'blush',
-        ribbon: { style: 'satin', color: 'ivory' },
+        wrap: 'light-pink',
+        ribbon: { style: 'satin', color: 'white' },
         addOns: []
       }
     },
     {
       id: 'classic-romance',
       name: 'Classic Romance',
-      vibe: 'Nine red roses. The one that never misses.',
+      vibe: 'Nine pink roses. The one that never misses.',
       tags: ['romantic'],
       bestSeller: true,
       prices: { mini: 32, classic: 52, grand: 78 },
       recipe: {
         stems: [
-          { flower: 'rose', color: 'red', qty: 9 }
+          { flower: 'rose', color: 'medium-pink', qty: 9 }
         ],
-        wrap: 'cream',
-        ribbon: { style: 'satin', color: 'berry' },
+        wrap: 'cream-tea',
+        ribbon: { style: 'satin', color: 'medium-pink' },
         addOns: []
       }
     },
     {
       id: 'coquette-blush',
       name: 'Coquette Blush',
-      vibe: 'Pink lilies, pink roses and lace blossoms for bow lovers.',
+      vibe: 'Light pink lilies and roses with pale lilac carnations.',
       tags: ['pastel', 'romantic'],
       bestSeller: true,
       prices: { mini: 32, classic: 50, grand: 74 },
       recipe: {
         stems: [
-          { flower: 'lily', color: 'pink', qty: 2 },
-          { flower: 'rose', color: 'pink', qty: 3 },
-          { flower: 'blossom', color: 'pink', qty: 3 }
+          { flower: 'lily', color: 'light-pink', qty: 2 },
+          { flower: 'rose', color: 'light-pink', qty: 3 },
+          { flower: 'carnation', color: 'pale-lilac', qty: 3 }
         ],
-        wrap: 'blush',
-        ribbon: { style: 'pearl', color: 'blush' },
+        wrap: 'pastel-pink',
+        ribbon: { style: 'satin', color: 'light-pink' },
         addOns: []
       }
     },
     {
       id: 'cherry-kiss',
       name: 'Cherry Kiss',
-      vibe: 'Bold red roses, tulips and one red lily.',
+      vibe: 'Pink roses, deep purple tulips and light pink lilies.',
       tags: ['bright', 'romantic'],
       bestSeller: false,
       prices: { mini: 30, classic: 48, grand: 72 },
       recipe: {
         stems: [
-          { flower: 'rose', color: 'red', qty: 4 },
-          { flower: 'tulip', color: 'red', qty: 3 },
-          { flower: 'lily', color: 'red', qty: 2 }
+          { flower: 'rose', color: 'medium-pink', qty: 4 },
+          { flower: 'tulip', color: 'deep-purple', qty: 3 },
+          { flower: 'lily', color: 'light-pink', qty: 2 }
         ],
-        wrap: 'kraft',
-        ribbon: { style: 'satin', color: 'ivory' },
+        wrap: 'brown',
+        ribbon: { style: 'satin', color: 'white' },
         addOns: []
       }
     }

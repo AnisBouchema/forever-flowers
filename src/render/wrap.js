@@ -1,3 +1,29 @@
+import photos from '../../assets/wraps/manifest.js';
+import bows from '../../assets/ribbons/manifest.js';
+
+const ROOT = new URL('../../', import.meta.url);
+const papers = new Set(photos.papers);
+
+/** Absolute URL of a paper's folded-wrap picture, or '' when it has none and is drawn instead. */
+export function wrapUrl(id, thumb = false) {
+  return papers.has(id) ? new URL(`assets/wraps/${thumb ? 'thumb/' : ''}${id}.webp`, ROOT).href : '';
+}
+
+/** Absolute URL of a tied bow's picture, or '' when that colour has none and is drawn instead. */
+export function ribbonUrl(id, thumb = false) {
+  return bows.colours.includes(id) ? new URL(`assets/ribbons/${thumb ? 'thumb/' : ''}${id}.webp`, ROOT).href : '';
+}
+
+// Photo wraps keep their proportions, so they vary less in size than drawn ones: enough paper
+// around a single stem (0.75), and a skirt that still fits the frame at 25 stems (1.03).
+const photoScale = scale => 0.75 + 0.475 * Math.max(0, scale - 0.51);
+
+/** One empty wrap picture holds any flowers: whole behind them, then its front folds again on top. */
+function photoPaper(wrap, scale) {
+  const { x, y, width, height } = photos.box;
+  return `<image href="${wrapUrl(wrap.id)}" transform="translate(260 450) scale(${photoScale(scale)})" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
+}
+
 /** Paper coordinates are relative to the tie. Scale the upper cone with
  * the spread, keeping the knot, handle and cut ends at the same height. */
 export function paperScale(placements, art) {
@@ -33,7 +59,8 @@ const paperHeight = scale => .70 + .27 * scale;
 
 // Clip excess leaves where they disappear between the two front sheets.
 // Coordinates are local to the tie, just inside the paper's outside edge.
-export function pocket(scale) {
+export function pocket(scale, wrap) {
+  if (wrapUrl(wrap?.id)) return `<path transform="scale(${photoScale(scale)})" d="M-520 -630H520V-48H152L40 0H-40L-160 -48H-520Z"/>`;
   return `<path transform="scale(${scale} ${paperHeight(scale)})" d="M-520 -630H520V-177H208L34 0H-34L-206 -177H-520Z"/>`;
 }
 
@@ -51,6 +78,7 @@ function paper(wrap, scale, id, content) {
 }
 
 export function backWrap(wrap, scale, prefix) {
+  if (wrapUrl(wrap.id)) return photoPaper(wrap, scale);
   const t = safeHex(wrap.tissue, '#fff4f6');
   return paper(wrap, scale, prefix + '-paper', `
     <path d="M-36 0L-123 -310L-36 -383L94 -334L38 0Z"/>
@@ -67,6 +95,11 @@ export function backWrap(wrap, scale, prefix) {
 }
 
 export function frontWrap(wrap, scale, prefix) {
+  if (wrapUrl(wrap.id)) {
+    const { path, x, y, scale: unit } = photos.front;
+    return `<clipPath id="${prefix}-front"><path transform="translate(260 450) scale(${photoScale(scale) * unit}) translate(${-x} ${-y})" d="${path}"/></clipPath>
+      <g clip-path="url(#${prefix}-front)">${photoPaper(wrap, scale)}</g>`;
+  }
   return paper(wrap, scale, prefix + '-fold', `
     <path d="M-38 -12L-61 132L-7 153L65 130L35 -12Z"/>
     <path d="M-12 0L-7 153L-29 109Z M20 -8L65 130L38 136Z" fill="#704433" opacity=".13" stroke="none"/>
@@ -93,14 +126,21 @@ export function accessoryDefs(id) {
   </radialGradient>`;
 }
 
-export function ribbonBow(style, color, prefix, sharedId) {
-  color = safeHex(color);
+/** @param {string} style @param {{id:string, hex:string} | undefined} ribbon */
+export function ribbonBow(style, ribbon, prefix, sharedId) {
+  const pearls = style === 'pearl' ? Array.from({ length: 11 }, (_, i) => pearl((i - 5) * 7.5, 7 - (i - 5) ** 2 * 0.13, 3.75, sharedId)).join('') : '';
+  const href = ribbonUrl(ribbon?.id);
+  if (href) {
+    const { x, y, width, height } = bows.box;
+    return `<g transform="translate(260 450)"><image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>${pearls}</g>`;
+  }
+  const color = safeHex(ribbon?.hex);
   const dark = shade(color, 0.32);
   const silk = prefix + '-silk';
   const loop = `<path d="M0 -3C18 -28 66 -55 75 -31C86 -1 74 19 54 18Q29 17 0 6Z"/>
     <path d="M7 2C34 -8 61 -20 69 -10C77 5 52 15 7 2Z" fill="${dark}" opacity=".66"/>
     <path d="M11 -6Q47 -35 67 -30" fill="none" stroke="#fff" opacity=".65" stroke-width="2"/>`;
-  return `<g transform="translate(260 450)" opacity="${style === 'organza' ? 0.65 : 1}"
+  return `<g transform="translate(260 450)"
     stroke="${dark}" stroke-linejoin="round" fill="url(#${silk})">
     <defs>${gradient(silk, [[0, dark], [0.19, color], [0.39, light(color, 0.65)], [0.62, color], [1, dark]], true)}</defs>
     <path d="M-43 -13Q0 -7 43 -13L41 10Q0 16 -41 10Z"/>
@@ -109,7 +149,7 @@ export function ribbonBow(style, color, prefix, sharedId) {
     <path d="M-7 12Q-12 42 -51 70M15 18C31 55 69 64 65 90" fill="none" stroke="#fff" opacity=".58" stroke-width="3"/>
     <g transform="scale(-1 1) rotate(-6)">${loop}</g>${loop}
     <rect x="-15" y="-14" width="30" height="29" rx="10" transform="rotate(-9)"/>
-    ${style === 'pearl' ? Array.from({ length: 11 }, (_, i) => pearl((i - 5) * 7.5, 7 - (i - 5) ** 2 * 0.13, 3.75, sharedId)).join('') : ''}
+    ${pearls}
   </g>`;
 }
 

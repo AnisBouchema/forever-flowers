@@ -1,6 +1,6 @@
 import { arrangeWithArt, BIND } from './arrange.js';
 import { accessoryDefs, backWrap, butterfly, fairyLights, frontWrap, paperScale,
-  pearlPin, pocket, ribbonBow, safeHex } from './wrap.js';
+  pearlPin, pocket, ribbonBow, ribbonUrl, safeHex, wrapUrl } from './wrap.js';
 import { stageMotion } from './motion.js';
 
 /** @typedef {import('./arrange.js').Placement} Placement */
@@ -45,8 +45,8 @@ function label(placed, config) {
     : 'Empty bouquet wrap. Choose your first flower.';
 }
 
-function defs(art, id, scale = 1) {
-  return `<defs>${art.chenilleDefs(id)}${accessoryDefs(id)}<clipPath id="${id}-pocket">${pocket(scale)}</clipPath>
+function defs(art, id, scale = 1, wrap) {
+  return `<defs>${art.chenilleDefs(id)}${accessoryDefs(id)}<clipPath id="${id}-pocket">${pocket(scale, wrap)}</clipPath>
     </defs>`;
 }
 
@@ -128,7 +128,7 @@ function stemBody(p, design, config, art, id) {
 
 function bow(design, config, prefix, id) {
   const color = config.ribbons.colors.find(c => c.id === design.ribbon.color);
-  return ribbonBow(design.ribbon.style, color?.hex, prefix, id);
+  return ribbonBow(design.ribbon.style, color, prefix, id);
 }
 
 function lightsFor(placed, art, scale, id) {
@@ -184,7 +184,7 @@ export function renderBouquetSVG(design, config, art, { width = 520, height = 62
   const placed = arrangeWithArt(design.stems, config, art.ART);
   const scale = paperScale(placed, art);
   const wrap = config.wraps.find(w => w.id === design.wrap) ?? config.wraps[0];
-  const paints = defs(art, id, scale);
+  const paints = defs(art, id, scale, wrap);
   const stems = placed.map(p => `<g data-uid="${xml(p.uid)}">${stemBody(p, design, config, art, id)}</g>`).join('');
   return `<svg xmlns="${NS}" viewBox="${viewBox}" width="${Number(width)}" height="${Number(height)}" role="img" aria-label="${xml(label(placed, config))}">
     ${paints}${backWrap(wrap, scale, id)}
@@ -292,6 +292,7 @@ export function createStage(containerEl, config, art, { reducedMotion = false } 
     const current = ++revision;
     const placed = arrangeWithArt(design.stems, config, art.ART);
     const photos = new Set(placed.map(p => placement(p, art)?.href).filter(Boolean));
+    for (const href of [wrapUrl(design.wrap), ribbonUrl(design.ribbon.color)]) if (href) photos.add(href);
     const pending = [...photos].map(preload).filter(Boolean);
     if (!pending.length) return paint(design, placed);
     Promise.all(pending).then(() => {
@@ -329,7 +330,7 @@ export function createStage(containerEl, config, art, { reducedMotion = false } 
     if (placed.length && empty.hasChildNodes()) empty.replaceChildren();
     if (design.wrap !== previousWrap || previousScale !== scale) {
       const wrap = config.wraps.find(w => w.id === design.wrap) ?? config.wraps[0];
-      svg.querySelector('#' + id + '-pocket').innerHTML = pocket(scale);
+      svg.querySelector('#' + id + '-pocket').innerHTML = pocket(scale, wrap);
       const prefix = nextId();
       swap(back, backWrap(wrap, scale, prefix), previousWrap !== design.wrap);
       swap(front, frontWrap(wrap, scale, prefix), previousWrap !== design.wrap);

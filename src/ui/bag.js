@@ -43,7 +43,6 @@ function itemsView() {
   title.textContent = 'Your bag';
   if (!cart.length) {
     body.innerHTML = `<div class="empty">
-      <span class="empty-bow">${icons.bow}</span>
       <p class="empty-title">Your bag is empty</p>
       <p class="muted">Pick a ready-made bouquet or build your own.</p>
       <a class="btn btn-primary" href="#shop" data-jump="shop">Browse bouquets</a></div>`;

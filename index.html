@@ -4,25 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#FFF9F6">
-  <title>foreverflowersOakville | Handmade flower bouquets</title>
-  <meta name="description" content="Handmade roses, tulips, lilies and lace blossoms in bouquets that never wilt. Build your own rose bouquet or pick a ready-made one.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23F29AB0'%3E%3Ccircle cx='16' cy='7.5' r='6'/%3E%3Ccircle cx='24.100' cy='13.400' r='6'/%3E%3Ccircle cx='21' cy='22.900' r='6'/%3E%3Ccircle cx='11' cy='22.900' r='6'/%3E%3Ccircle cx='7.900' cy='13.400' r='6'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4.500' fill='%23F6DE8A'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#FF9DBC">
+  <title>Forever Flowers | Handmade pipe cleaner bouquets</title>
+  <meta name="description" content="Pipe cleaner flower bouquets, handmade in Oakville. Four ready-made bouquets from $29, or build your own from twelve kinds of flower.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles/tokens.css">
   <link rel="stylesheet" href="src/styles/app.css">
 </head>
 <body>
+  <!-- Rough, dry-brush edge for the lettering and drawings -->
+  <svg class="defs-only" aria-hidden="true"><defs>
+    <filter id="brush" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="4" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.34" numOctaves="2" seed="11"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -9.9" result="streaks"/>
+      <feComposite in="rough" in2="streaks" operator="out"/>
+    </filter>
+    <filter id="chalk" x="-4%" y="-12%" width="108%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="4" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="3" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.4" numOctaves="2" seed="11"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -9.3" result="streaks"/>
+      <feComposite in="rough" in2="streaks" operator="out"/>
+    </filter>
+    <filter id="chalk-small" x="-4%" y="-12%" width="108%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="4" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.6" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.5" numOctaves="2" seed="11"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 0 0 0 -5.9"/>
+      <feComponentTransfer result="streaks"><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feComposite in="rough" in2="streaks" operator="out"/>
+    </filter>
+    <filter id="chalk-edge" x="-4%" y="-12%" width="108%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.4"/>
+    </filter>
+    <filter id="pen" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/>
+    </filter>
+  </defs></svg>
   <a class="skip" href="#shop">Skip to the bouquets</a>
 
   <header class="site-header">
     <div class="header-in container">
-      <a class="brand" href="#top"><span class="brand-bow" data-icon="bow"></span><span data-brand>foreverflowersOakville</span></a>
+      <a class="brand" href="#top">Forever Flowers</a>
       <nav class="nav" aria-label="Main">
-        <a href="#shop">Shop</a>
-        <a href="#bar" aria-label="Build a Bouquet">Build<span class="wide"> a Bouquet</span></a>
+        <a href="#shop">Bouquets</a>
+        <a href="#bar">Build<span class="wide"> your own</span></a>
+        <a href="#how"><span class="wide">How to </span>order</a>
       </nav>
       <button type="button" id="bag-btn" class="bag-btn" aria-label="Bag, empty">
         <span data-icon="bag"></span><span id="bag-count" class="bag-count num" hidden>0</span>
@@ -32,32 +66,21 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-float" aria-hidden="true"><span class="f f1"><svg viewBox="0 0 24 24"><path d="M12 2c4 4 6 8 6 12a6 6 0 0 1-12 0c0-4 2-8 6-12z"/></svg></span><span class="f f2"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><span class="f f3"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 4.3 2.6.7-1.3 2.1-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span><span class="f f4"><svg viewBox="0 0 24 24"><path d="M12 2c4 4 6 8 6 12a6 6 0 0 1-12 0c0-4 2-8 6-12z"/></svg></span><span class="f f5"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><span class="f f6"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 4.3 2.6.7-1.3 2.1-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span><span class="f f7"><svg viewBox="0 0 24 24"><path d="M12 2c4 4 6 8 6 12a6 6 0 0 1-12 0c0-4 2-8 6-12z"/></svg></span><span class="f f8"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><span class="f f9"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 4.3 2.6.7-1.3 2.1-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span></div>
       <div class="container hero-in">
-        <div class="hero-art" data-signature="coquette-blush" aria-hidden="true"></div>
-        <div class="hero-copy">
-          <span class="hero-bow" data-icon="bow" aria-hidden="true"></span>
-          <h1 id="hero-title" data-hero-title>foreverflowersOakville</h1>
-          <p class="hero-pickup"><span aria-hidden="true">♡</span> <span data-hero-support></span></p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#shop">Shop bouquets</a>
-            <a class="btn btn-soft" href="#bar">Build your own</a>
-          </div>
-        </div>
-        <div class="hero-art" data-signature="strawberry-milk" aria-hidden="true"></div>
+        <h1 id="hero-title"><span class="word">Forever</span> <span class="word word-2">Flowers</span> <span class="place">handmade in Oakville</span></h1>
+        <img class="hero-photo" src="assets/hero-rose.webp" width="1200" height="1410" fetchpriority="high" alt="A pink pipe cleaner rose with green leaves">
+        <p class="hero-price" data-hero-support></p>
+        <a class="btn btn-primary btn-lg" href="#shop">See bouquets and prices</a>
       </div>
     </section>
 
     <section id="shop" class="section shop" aria-labelledby="shop-title">
       <div class="container">
-        <header class="section-head center-head">
-          <p class="eyebrow"><span data-icon="bow"></span><span>Ready to gift</span></p>
-          <h2 id="shop-title">Signature bouquets</h2>
-          <p class="lede">Each bouquet is made to order from handmade roses, tulips, lilies and lace blossoms. Pick a size, add extras, and send it our way.</p>
+        <header class="section-head">
+          <h2 id="shop-title">Our bouquets</h2>
+          <p class="lede">Made to order in three sizes.</p>
         </header>
-        <div id="filters" class="chip-row filters" role="radiogroup" aria-label="Filter bouquets"></div>
         <ul id="shop-grid" class="shop-grid"></ul>
-        <p id="shop-empty" class="muted center" hidden>Nothing matches that filter yet. Try another one.</p>
       </div>
     </section>
 
@@ -65,26 +88,34 @@
 
     <section id="how" class="section how" aria-labelledby="how-title">
       <div class="container">
-        <header class="section-head center-head">
-          <p class="eyebrow"><span data-icon="bow"></span><span>How ordering works</span></p>
-          <h2 id="how-title">Three easy steps</h2>
-        </header>
+        <header class="section-head"><h2 id="how-title">How to order</h2></header>
         <ol class="how-list">
-          <li><span class="step-num" aria-hidden="true">1</span><h3>Build or pick</h3><p>Choose a ready-made bouquet or build a rose bouquet in the Bouquet Bar.</p></li>
-          <li><span class="step-num" aria-hidden="true">2</span><h3>Send your order in a DM</h3><p>Check out here, then paste the message to us on Instagram, Facebook Marketplace or Kijiji.</p></li>
-          <li><span class="step-num" aria-hidden="true">3</span><h3>Pick up or get it delivered</h3><p data-how-notes></p></li>
+          <li><svg class="doodle" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 29q24-3 48 0l-4 40q-20 3-40 0z"/><path d="M29 36c-2-32 25-32 22 0"/></svg><h3>Fill your bag</h3><p>Pick a bouquet or build one.</p></li>
+          <li><svg class="doodle" viewBox="0 0 80 80" aria-hidden="true"><path d="M10 16q30-5 60 0 3 18 0 36-14 3-29 2L25 69l1-16q-9 0-16-2-3-17 0-35z"/><path d="M24 29q16-2 32 0M24 40q11-1 21 0"/></svg><h3>Send the message</h3><p>Paste it on Instagram, Facebook Marketplace or Kijiji.</p></li>
+          <li><svg class="doodle" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 71V34c0-32 40-32 40 0v37M9 71q31-3 62 0"/><path d="M50 44v3"/></svg><h3>Pick it up free</h3><p data-how-title></p></li>
         </ol>
-        <p class="muted center" data-lead-note></p>
+        <p class="center how-lead" data-lead-note></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-in">
-      <p class="footer-brand"><span data-icon="bow"></span><span data-brand>foreverflowersOakville</span></p>
-      <p data-footer-line></p>
+      <p class="sign-off">Thank you</p>
+      <p>Forever Flowers, Oakville</p>
+      <p><a data-email></a></p>
       <p><a data-instagram target="_blank" rel="noopener"></a></p>
-      <p class="muted">Every flower here is made by hand, one at a time.</p>
+    </div>
+    <div class="flower-row" aria-hidden="true">
+      <img src="assets/flowers/tulip-white.webp" alt="" loading="lazy">
+      <img src="assets/flowers/rose-medium-pink.webp" alt="" loading="lazy">
+      <img src="assets/flowers/lily-light-pink.webp" alt="" loading="lazy">
+      <img src="assets/flowers/tulip-deep-purple.webp" alt="" loading="lazy">
+      <img src="assets/flowers/peony-light-pink.webp" alt="" loading="lazy">
+      <img src="assets/flowers/rose-yellow.webp" alt="" loading="lazy">
+      <img src="assets/flowers/carnation-pale-lilac.webp" alt="" loading="lazy">
+      <img src="assets/flowers/rose-light-pink.webp" alt="" loading="lazy">
+      <img src="assets/flowers/tulip-medium-pink.webp" alt="" loading="lazy">
     </div>
   </footer>
 

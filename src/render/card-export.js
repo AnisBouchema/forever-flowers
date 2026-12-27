@@ -1,11 +1,11 @@
 import { renderBouquetSVG } from './stage.js';
 import { formatMoney, priceCustom } from '../engine/pricing.js';
 
-const serif = '"Fraunces", Georgia, serif';
-const sans = '"Plus Jakarta Sans", Arial, sans-serif';
-const brandFont = `italic 38px ${serif}`;
-const titleFont = `600 66px ${serif}`;
-const footerFont = `600 42px ${serif}`;
+const display = '"Kaushan Script", cursive';
+const sans = '"Kaushan Script", cursive';
+const brandFont = `400 38px ${display}`;
+const titleFont = `400 66px ${display}`;
+const footerFont = `400 42px ${sans}`;
 const handleFont = `27px ${sans}`;
 const recipeSizes = Array.from({ length: 12 }, (_, i) => 31 - i);
 const recipeFont = size => `${size}px ${sans}`;
@@ -134,21 +134,21 @@ export async function exportBouquetCard(design, config, art, { title, lines = []
   canvas.height = 1350;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is unavailable.');
-  ctx.fillStyle = '#fff9ef';
+  ctx.fillStyle = '#ff9dbc';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.beginPath();
   ctx.roundRect(43, 43, 994, 1264, 56);
-  ctx.strokeStyle = '#dfbac5';
+  ctx.strokeStyle = '#5c0a30';
   ctx.lineWidth = 3;
   ctx.stroke();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  function print(text, y, font, color = '#492d36') {
+  function print(text, y, font, color = '#5c0a30') {
     ctx.font = font;
     ctx.fillStyle = color;
     ctx.fillText(text, 540, y, 880);
   }
-  print(config.brand.name, 107, brandFont, '#a32e50');
+  print(config.brand.name, 107, brandFont, '#5c0a30');
   print(title || design.name || 'My bouquet', 190, titleFont);
   const parts = (Array.isArray(lines) ? lines : [lines]).map(String).filter(Boolean);
   let rows;
@@ -163,15 +163,15 @@ export async function exportBouquetCard(design, config, art, { title, lines = []
   const height = Math.min(780, top - 240);
   const width = height * 520 / 620;
   ctx.drawImage(image, 540 - width / 2, 232 + (top - 232 - height) / 2, width, height);
-  rows.forEach((line, i) => print(line, top + i * lineHeight, ctx.font, '#6e4c56'));
+  rows.forEach((line, i) => print(line, top + i * lineHeight, ctx.font, '#5c0a30'));
   const currency = config.brand.currency;
   const hasPrice = /\p{Sc}\s*\d|\d\s*\p{Sc}/u.test(footer) ||
     (/^[A-Z]{3}$/i.test(currency) && new RegExp(`\\b${currency}\\s*\\d|\\d\\s*${currency}\\b`, 'i').test(footer));
   const total = hasPrice ? '' : formatMoney(priceCustom(design, config).total, config);
   print([footer, total].filter(Boolean).join('   ·   '), 1168, footerFont);
-  ctx.fillStyle = '#dfbac5';
+  ctx.fillStyle = '#5c0a30';
   ctx.fillRect(448, 1211, 184, 2);
-  if (config.brand.instagramHandle) print('@' + config.brand.instagramHandle.replace(/^@/, ''), 1257, handleFont, '#a32e50');
+  if (config.brand.instagramHandle) print('@' + config.brand.instagramHandle.replace(/^@/, ''), 1257, handleFont, '#5c0a30');
   if (canvas.convertToBlob) return withTimeout(canvas.convertToBlob({ type: 'image/png' }));
   return withTimeout(new Promise((resolve, reject) => canvas.toBlob(blob => {
     if (blob) resolve(blob);

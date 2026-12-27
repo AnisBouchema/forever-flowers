@@ -76,7 +76,7 @@ export function buildOrderMessage({ id, form, cart, totals }, config) {
     lines.push(
       (index + 1) + ') ' + plain(title) + ' (' + plain(size) + ') x' + qty + '  ' + money(price),
       '   ' + plain(describeStems(design, config)),
-      '   Wrap: ' + plain(wrap) + '. Ribbon: ' + plain(style) + ', ' + plain(color) + '. Extras: ' + plain(extras),
+      '   Wrap: ' + plain(wrap) + '. Ribbon: ' + plain(style) + ', ' + plain(color) + (config.addOns.length ? '. Extras: ' + plain(extras) : ''),
     );
   });
 

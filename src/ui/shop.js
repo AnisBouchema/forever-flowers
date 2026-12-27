@@ -1,20 +1,12 @@
-// Shop: filter pills and one card per signature bouquet. Each SVG renders once, then only when that card's options change.
-import { $, $$, announce, art, chip, config, esc, html, icons, money, nameOf, reducedMotion, renderBouquetSVG } from './ctx.js';
+// Shop: one card per signature bouquet. Each SVG renders once, then only when that card's options change.
+import { $, $$, art, chip, config, esc, html, icons, money, nameOf, renderBouquetSVG, shortMoney, wrapThumb } from './ctx.js';
 import { describeStems, designFromSignature } from '../engine/recipe.js';
 import { priceSignature } from '../engine/pricing.js';
 import { addToBag } from './bag.js';
 import { loadSignature } from './bar.js';
 
 const wrapPrice = id => config.wraps.find(w => w.id === id)?.price ?? 0;
-const lowest = sig => Math.min(...Object.values(sig.prices));
 const round2 = n => Math.round(n * 100) / 100;
-
-const matches = {
-  all: () => true,
-  under30: sig => lowest(sig) < 30,
-  bestseller: sig => sig.bestSeller === true,
-};
-const filterFn = id => matches[id] ?? (sig => sig.tags.includes(id));
 
 function designFor(sig, st) {
   const base = designFromSignature(sig, st.size, config);
@@ -30,12 +22,13 @@ function priceFor(sig, st) {
 function cardMarkup(sig) {
   const id = sig.id;
   const sizes = config.sizes.map(s => chip({
-    name: `size-${id}`, value: s.id, checked: s.id === 'classic', cls: 'seg-item', face: esc(s.name), data: 'data-role="size"',
+    name: `size-${id}`, value: s.id, checked: s.id === 'classic', cls: 'seg-item', data: 'data-role="size"',
+    face: `<span>${esc(s.name)}</span><span class="seg-price num">${shortMoney(sig.prices[s.id])}</span>`,
   })).join('');
   const wraps = config.wraps.map(w => chip({
-    name: `wrap-${id}`, value: w.id, checked: w.id === sig.recipe.wrap, disabled: w.inStock === false, cls: 'swatch',
+    name: `wrap-${id}`, value: w.id, checked: w.id === sig.recipe.wrap, disabled: w.inStock === false, cls: 'wrap-opt',
     sr: w.name + (w.price ? `, plus ${money(w.price)}` : '') + (w.inStock === false ? ', sold out' : ''),
-    face: `<span class="dot" style="--c:${esc(w.hex)};--edge:${esc(w.edge ?? 'transparent')}"></span>`, data: 'data-role="wrap"',
+    face: wrapThumb(w), data: 'data-role="wrap"',
   })).join('');
   const addOns = config.addOns.map(a => chip({
     type: 'checkbox', name: `addon-${id}`, value: a.id, cls: 'pill',
@@ -45,23 +38,19 @@ function cardMarkup(sig) {
     <article class="sig" aria-labelledby="sig-${esc(id)}">
       <div class="sig-photo" data-photo></div>
       <div class="sig-body">
-        <div class="sig-head">
-          <h3 id="sig-${esc(id)}" class="sig-name">${esc(sig.name)}</h3>
-          <p class="sig-from">from <span class="num">${money(lowest(sig))}</span></p>
-        </div>
-        <p class="sig-vibe">${esc(sig.vibe)}</p>
+        <h3 id="sig-${esc(id)}" class="sig-name">${esc(sig.name)}</h3>
         <p class="sig-recipe" data-recipe></p>
         <fieldset class="seg"><legend class="sr-only">Size</legend>${sizes}</fieldset>
         <button type="button" class="opt-toggle" aria-expanded="false" aria-controls="opts-${esc(id)}">
-          <span>Wrap and extras<span class="opt-count" data-opt-count></span></span>${icons.chevron}
+          <span>${addOns ? 'Wrap and extras' : 'Change wrap'}<span class="opt-count" data-opt-count></span></span>${icons.chevron}
         </button>
         <div class="opts" id="opts-${esc(id)}" inert><div>
-          <fieldset class="opt-group"><legend>Wrap <span class="muted" data-wrap-name></span></legend><div class="swatch-row">${wraps}</div></fieldset>
-          <fieldset class="opt-group"><legend>Extras</legend><div class="chip-row">${addOns}</div></fieldset>
+          <fieldset class="opt-group"><legend>Wrap <span class="muted" data-wrap-name></span></legend><div class="wrap-grid">${wraps}</div></fieldset>
+          ${addOns ? `<fieldset class="opt-group"><legend>Extras</legend><div class="chip-row">${addOns}</div></fieldset>` : ''}
         </div></div>
         <div class="sig-actions">
           <button type="button" class="btn btn-primary btn-block" data-add></button>
-          <button type="button" class="text-btn" data-customize>Customize in the Bouquet Bar</button>
+          <button type="button" class="text-btn" data-customize>Customize</button>
         </div>
       </div>
     </article>
@@ -145,27 +134,5 @@ export function initShop() {
     if (event.target.closest('[data-customize]')) {
       loadSignature(designFor(sig, st), sig.name);
     }
-  });
-
-  // Filters
-  const filters = $('#filters');
-  filters.innerHTML = config.filters.map(f => chip({
-    name: 'filter', value: f.id, checked: f.id === 'all', cls: 'pill', face: esc(f.label),
-  })).join('');
-  filters.addEventListener('change', event => {
-    const pass = filterFn(event.target.value);
-    let shown = 0;
-    for (const sig of config.signatures) {
-      const card = cards.get(sig.id);
-      const show = pass(sig);
-      card.hidden = !show;
-      if (show && !reducedMotion()) {
-        card.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 260, delay: Math.min(shown, 6) * 45, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
-      }
-      if (show) shown++;
-    }
-    $('#shop-empty').hidden = shown > 0;
-    announce(`${shown} ${shown === 1 ? 'bouquet' : 'bouquets'} shown`);
   });
 }
